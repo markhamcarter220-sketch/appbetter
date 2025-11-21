@@ -900,6 +900,13 @@ function App() {
                 <option value="pointsbetus">PointsBet</option>
                 <option value="barstool">Barstool</option>
                 <option value="betrivers">BetRivers</option>
+                <option value="williamhill_us">William Hill</option>
+                <option value="unibet_us">Unibet</option>
+                <option value="bovada">Bovada</option>
+                <option value="mybookieag">MyBookie</option>
+                <option value="betonlineag">BetOnline</option>
+                <option value="lowvig">LowVig</option>
+                <option value="wynnbet">WynnBET</option>
               </select>
             </div>
 
