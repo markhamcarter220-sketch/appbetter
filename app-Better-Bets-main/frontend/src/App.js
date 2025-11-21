@@ -670,6 +670,16 @@ function App() {
             Built on The Odds API. Fair odds estimated by devigging the market.
             This is a tool, not betting advice.
           </span>
+          {sport === "all" && (
+            <div className="rotation-indicator" data-testid="rotation-indicator">
+              🔄 Credit-Optimized: Scanning 2 sports at a time, rotating through all leagues
+            </div>
+          )}
+          {currentSports.length > 0 && (
+            <div className="current-sports" data-testid="current-sports">
+              Currently scanning: <strong>{currentSports.join(" • ")}</strong>
+            </div>
+          )}
         </div>
       </section>
 
