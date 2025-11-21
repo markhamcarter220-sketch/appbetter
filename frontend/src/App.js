@@ -349,15 +349,13 @@ function App() {
         const url =
           `https://api.the-odds-api.com/v4/sports/${sportKey}/odds` +
           `?apiKey=${API_KEY}` +
-          `&regions=us` +
+          `&regions=us,us2,uk,au,eu` +
           `&oddsFormat=american` +
           `&markets=` +
           [
             "h2h",
             "spreads",
             "totals"
-            // REMOVED player props to save credits: player_points, player_assists, 
-            // player_rebounds, player_pass_tds, player_rush_yds, player_rec_yds
           ].join(",");
 
         const res = await fetch(url);
