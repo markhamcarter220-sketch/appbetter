@@ -169,7 +169,8 @@ function computeFairProbability(
     p = impliedProbability(fallbackOdds);
   }
 
-  return Math.max(0.0001, Math.min(0.9999, p));
+  // Constrain to reasonable probability range (0.1% to 99.9%)
+  return Math.max(0.001, Math.min(0.999, p));
 }
 
 // Arbitrage calculator (H2H / 1X2)
