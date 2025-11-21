@@ -463,11 +463,12 @@ function App() {
       setArbResults(newArbs);
 
       const totalCount = mode === "ev" ? newEvResults.length : newArbs.length;
+      const sportsScanned = sport === "all" ? currentSports.join(", ") : "";
 
       setScanStatus(
         totalCount
-          ? "Scan complete. Adjust filters or switch EV / Arbitrage."
-          : "No bets met your filters. Try lowering thresholds or switching sports."
+          ? `Scan complete. ${sportsScanned ? `Scanned: ${sportsScanned}. ` : ""}Adjust filters or switch EV / Arbitrage.`
+          : `No bets met your filters. ${sportsScanned ? `Scanned: ${sportsScanned}. ` : ""}Try lowering thresholds or switching sports.`
       );
     } catch (err) {
       console.error("Scan error:", err);
@@ -477,7 +478,7 @@ function App() {
     } finally {
       if (!fromAuto) setLoading(false);
     }
-  }, [sport, book, marketType, minEdge, mode, lastPriceMap]);
+  }, [sport, book, marketType, minEdge, mode, lastPriceMap, rotationIndex, currentSports]);
 
   // Auto-refresh interval
   useEffect(() => {
