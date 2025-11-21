@@ -788,18 +788,6 @@ function App() {
             </div>
           </div>
 
-          {/* CREDIT TRACKING */}
-          <div className="credit-tracker" data-testid="credit-tracker">
-            <div className="credit-count">
-              <span className="credit-label">API Calls This Session:</span>
-              <span className="credit-number">{apiCallCount}</span>
-            </div>
-            <div className="credit-info">
-              💡 Each scan = {sport === "all" ? "2" : "1"} API call{sport === "all" ? "s" : ""}
-              {sport === "all" && " (rotating through all sports)"}
-            </div>
-          </div>
-
           {/* AUTO REFRESH */}
           <div
             style={{
