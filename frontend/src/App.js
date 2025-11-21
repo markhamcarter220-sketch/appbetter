@@ -283,8 +283,10 @@ function App() {
   const [mode, setMode] = useState("ev");
 
   const [sport, setSport] = useState("all");
+  const [selectedSports, setSelectedSports] = useState([]);
   const [marketType, setMarketType] = useState("all");
   const [book, setBook] = useState("");
+  const [selectedBooks, setSelectedBooks] = useState([]);
   const [minEdge, setMinEdge] = useState("0"); // minimum edge / ROI
   const [stake, setStake] = useState("10");
   const [oddsFormat, setOddsFormat] = useState("american"); // "american" | "decimal"
