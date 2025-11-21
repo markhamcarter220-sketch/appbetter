@@ -169,8 +169,12 @@ function computeFairProbability(
     p = impliedProbability(fallbackOdds);
   }
 
-  // Constrain to reasonable probability range (0.1% to 99.9%)
-  return Math.max(0.001, Math.min(0.999, p));
+  // If probability is too extreme or we have insufficient data, use book odds
+  if (p < 0.01 || p > 0.99 || Object.keys(bestOdds).length < 2) {
+    return impliedProbability(fallbackOdds);
+  }
+
+  return p;
 }
 
 // Arbitrage calculator (H2H / 1X2)
