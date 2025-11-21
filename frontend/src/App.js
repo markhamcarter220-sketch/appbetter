@@ -458,8 +458,8 @@ function App() {
       setEvResults(newEvResults);
       setLastPriceMap(newPriceMap);
 
-      const selectedBooksForArb = book ? [book] : [];
-      const newArbs = buildArbResults(data, selectedBooksForArb, minArbRoi);
+      // For arbitrage, check ALL books for cross-book opportunities
+      const newArbs = buildArbResults(data, [], minArbRoi);
       setArbResults(newArbs);
 
       const totalCount = mode === "ev" ? newEvResults.length : newArbs.length;
