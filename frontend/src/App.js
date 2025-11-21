@@ -60,7 +60,10 @@ function impliedProbability(odds) {
 
 function decimalToAmerican(dec) {
   if (!isFinite(dec) || dec <= 1) return 0;
+  // Cap extreme values to reasonable range
+  if (dec > 1000) return 99900; // Very unlikely bet
   if (dec >= 2) return Math.round((dec - 1) * 100);
+  if (dec < 1.01) return -99900; // Very likely bet
   return Math.round(-100 / (dec - 1));
 }
 
