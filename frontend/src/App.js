@@ -458,8 +458,8 @@ function App() {
       setEvResults(newEvResults);
       setLastPriceMap(newPriceMap);
 
-      // For arbitrage, pass empty array to check ALL books (needed for cross-book arbs)
-      const newArbs = buildArbResults(data, [], minArbRoi);
+      const selectedBooksForArb = book ? [book] : [];
+      const newArbs = buildArbResults(data, selectedBooksForArb, minArbRoi);
       setArbResults(newArbs);
 
       const totalCount = mode === "ev" ? newEvResults.length : newArbs.length;
