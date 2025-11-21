@@ -790,6 +790,18 @@ function App() {
             </div>
           </div>
 
+          {/* CREDIT TRACKING */}
+          <div className="credit-tracker" data-testid="credit-tracker">
+            <div className="credit-count">
+              <span className="credit-label">API Calls This Session:</span>
+              <span className="credit-number">{apiCallCount}</span>
+            </div>
+            <div className="credit-info">
+              💡 Each scan = {sport === "all" ? "2" : "1"} API call{sport === "all" ? "s" : ""}
+              {sport === "all" && " (rotating through all sports)"}
+            </div>
+          </div>
+
           {/* AUTO REFRESH */}
           <div
             style={{
@@ -817,10 +829,11 @@ function App() {
                   onChange={(e) => setRefreshSeconds(Number(e.target.value))}
                   style={{ maxWidth: 80 }}
                 >
-                  <option value={15}>15s</option>
-                  <option value={30}>30s</option>
                   <option value={60}>60s</option>
+                  <option value={120}>120s</option>
+                  <option value={180}>180s</option>
                 </select>
+                <span style={{ color: "#f97373" }}>⚠️ Uses credits</span>
               </>
             )}
           </div>
