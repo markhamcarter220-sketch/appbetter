@@ -294,7 +294,12 @@ function App() {
 
   const [lastPriceMap, setLastPriceMap] = useState({});
   const [autoRefresh, setAutoRefresh] = useState(false);
-  const [refreshSeconds, setRefreshSeconds] = useState(30);
+  const [refreshSeconds, setRefreshSeconds] = useState(60);
+  
+  // CREDIT OPTIMIZATION: Track API calls and sport rotation
+  const [apiCallCount, setApiCallCount] = useState(0);
+  const [rotationIndex, setRotationIndex] = useState(0);
+  const [currentSports, setCurrentSports] = useState([]);
 
   const scanEV = useCallback(async (fromAuto = false) => {
     if (!fromAuto) {
