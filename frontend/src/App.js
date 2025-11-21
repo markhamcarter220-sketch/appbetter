@@ -827,11 +827,10 @@ function App() {
                   onChange={(e) => setRefreshSeconds(Number(e.target.value))}
                   style={{ maxWidth: 80 }}
                 >
+                  <option value={15}>15s</option>
+                  <option value={30}>30s</option>
                   <option value={60}>60s</option>
-                  <option value={120}>120s</option>
-                  <option value={180}>180s</option>
                 </select>
-                <span style={{ color: "#f97373" }}>⚠️ Uses credits</span>
               </>
             )}
           </div>
