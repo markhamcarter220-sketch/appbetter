@@ -316,11 +316,33 @@ function App() {
 
     try {
       let allGames = [];
+      let sportsToFetch = [];
+      let newRotationIndex = rotationIndex;
       
-      // Determine which sports to fetch
-      const sportsToFetch = sport === "all" 
-        ? SPORTS.slice(0, 5).map(s => s.value) // Fetch first 5 sports when "all" is selected
-        : [sport];
+      // CREDIT OPTIMIZATION: Determine which sports to fetch with rotation
+      if (sport === "all") {
+        // Fetch only 2 sports at a time, rotating through all available sports
+        const allSportKeys = SPORTS.map(s => s.value);
+        const totalSports = allSportKeys.length;
+        
+        // Get 2 sports starting from current rotation index
+        sportsToFetch = [
+          allSportKeys[newRotationIndex % totalSports],
+          allSportKeys[(newRotationIndex + 1) % totalSports]
+        ];
+        
+        // Update rotation index for next scan
+        newRotationIndex = (newRotationIndex + 2) % totalSports;
+        setRotationIndex(newRotationIndex);
+        
+        // Store which sports we're scanning for display
+        setCurrentSports(sportsToFetch.map(key => 
+          SPORTS.find(s => s.value === key)?.label || key
+        ));
+      } else {
+        sportsToFetch = [sport];
+        setCurrentSports([SPORTS.find(s => s.value === sport)?.label || sport]);
+      }
 
       // Fetch odds for each sport
       for (const sportKey of sportsToFetch) {
@@ -333,16 +355,16 @@ function App() {
           [
             "h2h",
             "spreads",
-            "totals",
-            "player_points",
-            "player_assists",
-            "player_rebounds",
-            "player_pass_tds",
-            "player_rush_yds",
-            "player_rec_yds",
+            "totals"
+            // REMOVED player props to save credits: player_points, player_assists, 
+            // player_rebounds, player_pass_tds, player_rush_yds, player_rec_yds
           ].join(",");
 
         const res = await fetch(url);
+        
+        // Track API call for credit monitoring
+        setApiCallCount(prev => prev + 1);
+        
         if (!res.ok) {
           const text = await res.text().catch(() => "");
           console.warn(`API error for ${sportKey}: ${res.status}: ${text || res.statusText}`);
